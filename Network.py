@@ -5,7 +5,14 @@ from torch.utils.checkpoint import checkpoint
 from torchvision import models
 
 
-__all__ = ["AlexNet", "ResNet", "HashViT_Small", "HashViT_Tiny"]
+__all__ = [
+    "AlexNet",
+    "ResNet",
+    "HashViT_Small",
+    "HashViT_Tiny",
+    "HashViT_Base",
+    "HashViT_Large",
+]
 
 
 class AlexNet(nn.Module):
@@ -247,3 +254,49 @@ class HashViT_Tiny(HashViT_Small):
             hidden_dim=192,
             dropout=0.2,
         )
+
+
+class HashViT_Base(HashViT_Small):
+    backbone_name = "vit_base_patch16_224"
+
+    def __init__(
+        self,
+        bit,
+        k=1,
+        pretrained=True,
+        num_classes=1000,
+        img_size=224,
+        patch_size=16,
+        ckpt_path=None,
+        use_checkpoint=True,
+    ):
+        nn.Module.__init__(self)
+        self.vit = _load_local_or_pretrained(
+            self.backbone_name, pretrained, ckpt_path
+        )
+        self.patch_embed = self.vit.patch_embed
+        self.pos_embed = self.vit.pos_embed
+        self.pos_drop = self.vit.pos_drop
+        self.blocks = self.vit.blocks
+        self.norm = self.vit.norm
+        self.bit = bit
+        self.k = k
+        self.top_k = 3
+        self.use_checkpoint = use_checkpoint
+        self.cls_token = self.vit.cls_token
+        cloned_cls = self.vit.cls_token.clone().detach().repeat(1, self.k, 1)
+        self.hash_tokens = nn.Parameter(
+            cloned_cls + torch.randn_like(cloned_cls) * 0.01
+        )
+        self.tanh = nn.Tanh()
+        self._extend_position_embedding_smartly()
+        self.hashTokenAdapter = HashTokenAdapter(
+            dim=self.vit.embed_dim,
+            bit=self.bit,
+            hidden_dim=192,
+            dropout=0.2,
+        )
+
+
+class HashViT_Large(HashViT_Base):
+    backbone_name = "vit_large_patch16_224"
