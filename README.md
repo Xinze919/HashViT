@@ -21,6 +21,7 @@ binary-oriented representations natively.
 ---
 
 ## News
+- **2026-12-27**: 🎉🎉🎉 Paper has been accepted by TCSVT (2027).
 - **2026-07-07**: 🎉🎉🎉 Paper available on arXiv.
 - **2026-07-04**: 🎉🎉🎉 Code released.
 ---
