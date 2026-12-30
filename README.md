@@ -1,4 +1,4 @@
-# Beyond Post-Quantization: Native Hash Learning with a Dedicated HASH Token
+# [TCSVT 2026] Beyond Post-Quantization: Native Hash Learning with a Dedicated HASH Token
 
 <p align="center">
   <a href="https://arxiv.org/abs/2607.03328">
@@ -21,7 +21,7 @@ binary-oriented representations natively.
 ---
 
 ## News
-- **2026-12-27**: 🎉🎉🎉 Paper has been accepted by TCSVT (2027).
+- **2026-12-27**: 🎉🎉🎉 Paper has been accepted by TCSVT (2026).
 - **2026-07-07**: 🎉🎉🎉 Paper available on arXiv.
 - **2026-07-04**: 🎉🎉🎉 Code released.
 ---
@@ -99,11 +99,11 @@ python HashViT.py \
 
 If you find this work useful, please consider citing:
 ```bibtex
-@article{HashViT,
-  title   = {Beyond Post-Quantization: Native Hash Learning with a Dedicated HASH Token},
-  author  = {Liu, Xinze and Wang, Ding and Wu, Dayan and Zhu, Hengjie and Fu, Peng and Lin, Zheng and Wang, Weiping},
-  journal = {arXiv preprint arXiv:2607.03328},
-  year    = {2026}
+@ARTICLE{HashViT,
+  author={Liu, Xinze and Wang, Ding and Wu, Dayan and Zhu, Hengjie and Fu, Peng and Lin, Zheng and Wang, Weiping},
+  journal={IEEE Transactions on Circuits and Systems for Video Technology (TCSVT)},
+  title={Beyond Post-Quantization: Native Hash Learning with a Dedicated HASH Token},
+  year={2026},
 }
 ```
 ## Acknowledgements
